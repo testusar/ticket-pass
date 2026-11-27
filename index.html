@@ -5,62 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ticket Pass - Smart Ticketing Helper</title>
 <meta name="theme-color" content="#f8fafc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
+@import url('https://cdn.jsdelivr.net/npm/twemoji-emojis@14.0.2/viewport.css');
+
+@font-face {
+  font-family: 'Twemoji';
+  src: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/fonts/TwemojiMozilla.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
-  --bg: #f8fafc;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --accent: #06b6d4;
+  --danger: #ef4444;
+  --input-bg: #0f172a;
+  --game-bg: #0b1329;
+  --seat-avail: #818cf8;
+  --seat-selected: #f43f5e;
+  --seat-sold: #334155;
+  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.3);
+  --shadow-md: 0 20px 40px -8px rgba(0,0,0,0.5);
+  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  --theme-transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
   --card: #ffffff;
   --text: #0f172a;
   --muted: #64748b;
   --border: #e2e8f0;
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
-  --accent: #2563eb;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --accent: #0284c7;
   --danger: #dc2626;
-  --input-bg: #ffffff;
+  --input-bg: #f8fafc;
   --game-bg: #f1f5f9;
-  --seat-avail: #9333ea;
+  --seat-avail: #6366f1;
   --seat-selected: #ef4444;
   --seat-sold: #cbd5e1;
-  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -2px rgba(0,0,0,0.02);
-  --shadow-md: 0 16px 32px -8px rgba(124, 58, 237, 0.08), 0 4px 6px -4px rgba(0,0,0,0.03);
-  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
-  --theme-transition: background-color 0.45s var(--ease-smooth), 
-                     color 0.45s var(--ease-smooth), 
-                     border-color 0.45s var(--ease-smooth), 
-                     box-shadow 0.45s var(--ease-smooth);
-}
-
-[data-theme="dark"] {
-  --bg: #090d16;
-  --card: #131c31;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --border: #1e293b;
-  --primary: #8b5cf6;
-  --primary-hover: #7c3aed;
-  --accent: #3b82f6;
-  --danger: #ef4444;
-  --input-bg: #0b111e;
-  --game-bg: #05080f;
-  --seat-avail: #a855f7;
-  --seat-selected: #f87171;
-  --seat-sold: #334155;
-  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.2);
-  --shadow-md: 0 16px 32px -8px rgba(0,0,0,0.4);
+  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+  --shadow-md: 0 16px 32px -8px rgba(99, 102, 241, 0.15);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { 
+
+body, input, select, button { 
   background: var(--bg); 
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+  font-family: 'Twemoji', 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; 
   padding: 0 0 40px 0; 
   color: var(--text); 
   transition: var(--theme-transition);
 }
 
+img.emoji {
+  height: 1.15em;
+  width: 1.15em;
+  margin: 0 .15em;
+  vertical-align: -0.15em;
+  display: inline-block;
+}
+
 .topbar { 
   background: var(--card); 
-  padding: 18px 24px; 
+  padding: 18px 28px; 
   display: flex; 
   justify-content: space-between; 
   align-items: center; 
@@ -74,8 +94,8 @@ body {
   backdrop-filter: blur(12px);
   transition: var(--theme-transition);
 }
-.topbar h1 { font-size: 18px; font-weight: 700; color: var(--text); transition: var(--theme-transition); }
-.subtitle { color: var(--muted); font-size: 12px; margin-top: 2px; transition: var(--theme-transition); }
+.topbar h1 { font-size: 20px; font-weight: 800; color: var(--text); transition: var(--theme-transition); display: flex; align-items: center; gap: 8px; }
+.subtitle { color: var(--muted); font-size: 12px; margin-top: 2px; font-weight: 500; transition: var(--theme-transition); }
 
 .top-right-group { display: flex; align-items: center; gap: 10px; }
 .clock-box { 
@@ -83,82 +103,81 @@ body {
   color: var(--primary); 
   font-size: 13px; 
   background: var(--bg); 
-  padding: 8px 14px; 
-  border-radius: 12px; 
+  padding: 8px 16px; 
+  border-radius: 14px; 
   text-align: right; 
   border: 1px solid var(--border); 
   transition: var(--theme-transition);
 }
-.clock-box .server-label { font-size: 10px; color: var(--muted); display: block; font-weight: 500; transition: var(--theme-transition); }
-.clock-box .clock-time { font-size: 15px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; transition: var(--theme-transition); }
+.clock-box .server-label { font-size: 10px; color: var(--muted); display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--theme-transition); }
+.clock-box .clock-time { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; transition: var(--theme-transition); }
 
 .noti-btn {
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--theme-transition), filter 0.2s ease;
+  transition: var(--theme-transition);
 }
-.noti-btn:hover { background: var(--border); filter: brightness(1.05); }
+.noti-btn:hover { border-color: var(--primary); color: var(--primary); }
 
 .theme-toggle { 
   background: var(--bg); 
   border: 1px solid var(--border); 
   color: var(--text); 
-  width: 38px; height: 38px;
+  width: 40px; height: 40px;
   border-radius: 12px; 
   cursor: pointer; 
-  font-size: 15px; 
+  font-size: 16px; 
   display: flex; align-items: center; justify-content: center;
   transition: var(--theme-transition), transform 0.4s var(--ease-smooth); 
 }
-.theme-toggle:hover { background: var(--border); filter: brightness(1.05); }
+.theme-toggle:hover { border-color: var(--primary); }
 .theme-toggle:active { transform: scale(0.92); }
 .theme-toggle.rotating { transform: rotate(360deg); }
 
-main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
-
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+main { max-width: 1150px; margin: 28px auto; padding: 0 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
 .card { 
   background: var(--card); 
-  border-radius: 20px; 
-  padding: 22px; 
+  border-radius: 24px; 
+  padding: 24px; 
   border: 1px solid var(--border); 
   box-shadow: var(--shadow-sm); 
-  transition: var(--theme-transition), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth); 
-  margin-bottom: 20px; 
+  transition: var(--theme-transition); 
+  margin-bottom: 24px; 
 }
 .card:hover {
   box-shadow: var(--shadow-md);
-  border-color: rgba(124, 58, 237, 0.3);
+  border-color: rgba(99, 102, 241, 0.4);
 }
 
-.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.card-header h2 { font-size: 17px; font-weight: 600; color: var(--text); transition: var(--theme-transition); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.card-header h2 { font-size: 18px; font-weight: 700; color: var(--text); transition: var(--theme-transition); }
 
 input, select { 
   width: 100%; 
-  padding: 11px 13px; 
-  border-radius: 12px; 
+  padding: 12px 14px; 
+  border-radius: 14px; 
   border: 1px solid var(--border); 
   font-size: 14px; 
   outline: none; 
   transition: var(--theme-transition); 
   background: var(--input-bg); 
   color: var(--text); 
-  margin-bottom: 10px; 
+  margin-bottom: 12px; 
 }
 input:focus, select:focus { 
   border-color: var(--primary); 
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12); 
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18); 
 }
 
-.time-btn-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.time-btn-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
 .time-btn { 
   background: var(--bg); 
   border: 1px solid var(--border); 
@@ -168,64 +187,74 @@ input:focus, select:focus {
   font-weight: 600; 
   cursor: pointer; 
   color: var(--text); 
-  transition: var(--theme-transition), filter 0.2s ease, background-color 0.2s ease; 
+  transition: var(--theme-transition); 
   text-align: center; 
 }
-.time-btn:hover { background: var(--border); filter: brightness(1.03); }
+.time-btn:hover { border-color: var(--primary); color: var(--primary); }
 .time-btn:active { transform: scale(0.95); }
-.time-btn.reset { background: rgba(220, 38, 38, 0.06); color: var(--danger); border-color: rgba(220, 38, 38, 0.15); }
-.time-btn.reset:hover { background: rgba(220, 38, 38, 0.12); }
+.time-btn.reset { background: rgba(239, 68, 68, 0.1); color: var(--danger); border-color: rgba(239, 68, 68, 0.2); }
+.time-btn.reset:hover { background: rgba(239, 68, 68, 0.2); }
 
 .action-btn { 
   background: var(--primary); 
   color: #fff; 
   border: none; 
-  padding: 12px 16px; 
-  border-radius: 12px; 
+  padding: 13px 18px; 
+  border-radius: 14px; 
   cursor: pointer; 
-  font-weight: 600; 
+  font-weight: 700; 
   font-size: 14px; 
-  transition: var(--theme-transition), background-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth); 
+  transition: var(--theme-transition); 
   width: 100%; 
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
 }
-.action-btn:hover { background: var(--primary-hover); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28); }
+.action-btn:hover { background: var(--primary-hover); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); }
 .action-btn:active { transform: scale(0.98); }
 
-.empty { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; transition: var(--theme-transition); }
+.empty { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; }
 
-.event-card, .group-item { 
-  padding: 14px; 
-  border: 1px solid var(--border); 
-  border-radius: 14px; 
-  margin-bottom: 10px; 
-  background: var(--bg); 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
-  gap: 10px; 
-  transition: var(--theme-transition), border-color 0.25s var(--ease-smooth), background-color 0.25s var(--ease-smooth); 
+/* 티켓 카드 스타일 */
+.event-card { 
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: var(--theme-transition);
   animation: fadeInScale 0.4s var(--ease-smooth);
+  overflow: hidden;
 }
+.event-card::before, .event-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background-color: var(--card);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  border: 1px solid var(--border);
+}
+.event-card::before { left: -7px; }
+.event-card::after { right: -7px; }
+
 @keyframes fadeInScale {
   from { opacity: 0; transform: translateY(-8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.event-card:hover, .group-item:hover {
-  border-color: var(--primary);
-  background: var(--card);
-}
 
 .server-group-container {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--bg);
-  padding: 12px;
+  padding: 14px;
   margin-bottom: 12px;
   transition: var(--theme-transition);
-}
-.server-group-container:hover {
-  border-color: rgba(124, 58, 237, 0.25);
 }
 .server-group-header {
   font-size: 13px;
@@ -235,15 +264,8 @@ input:focus, select:focus {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  padding: 4px 2px;
+  padding: 2px;
   user-select: none;
-  transition: var(--theme-transition);
-}
-.server-group-header:hover { opacity: 0.85; }
-.toggle-arrow {
-  font-size: 11px;
-  color: var(--muted);
-  transition: transform 0.4s var(--ease-smooth), color 0.4s ease;
 }
 .server-group-content {
   margin-top: 10px;
@@ -252,7 +274,7 @@ input:focus, select:focus {
   gap: 8px;
   max-height: 1000px;
   overflow: hidden;
-  transition: max-height 0.45s var(--ease-smooth), opacity 0.4s var(--ease-smooth), margin-top 0.4s var(--ease-smooth);
+  transition: max-height 0.45s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
   opacity: 1;
 }
 .server-group-content.collapsed {
@@ -262,7 +284,7 @@ input:focus, select:focus {
   pointer-events: none;
 }
 
-.countdown { font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 4px; font-variant-numeric: tabular-nums; transition: var(--theme-transition); }
+.countdown { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 4px; font-variant-numeric: tabular-nums; }
 .countdown.urgent { color: var(--danger); animation: pulse 0.8s infinite alternate; }
 
 @keyframes pulse {
@@ -271,64 +293,87 @@ input:focus, select:focus {
 }
 
 .delete-btn { 
-  background: rgba(220, 38, 38, 0.06); 
+  background: rgba(239, 68, 68, 0.1); 
   color: var(--danger); 
   border: none; 
-  padding: 6px 10px; 
-  border-radius: 8px; 
+  padding: 6px 12px; 
+  border-radius: 10px; 
   cursor: pointer; 
   font-size: 11px; 
-  font-weight: 600; 
-  transition: var(--theme-transition), background-color 0.2s ease; 
+  font-weight: 700; 
+  transition: var(--theme-transition); 
   flex-shrink: 0; 
 }
-.delete-btn:hover { background: rgba(220, 38, 38, 0.15); }
-.delete-btn:active { transform: scale(0.94); }
+.delete-btn:hover { background: rgba(239, 68, 68, 0.2); }
 
-.link-anchor { font-weight: 600; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 13px; word-break: break-all; transition: var(--theme-transition); }
+.link-anchor { font-weight: 600; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 13px; word-break: break-all; }
 .link-anchor:hover { opacity: 0.8; text-decoration: underline; }
 
 .reserve-btn { 
   background: var(--accent); 
   color: #fff; 
   border: none; 
-  padding: 6px 10px; 
-  border-radius: 8px; 
-  font-size: 11px; 
-  font-weight: 600; 
+  padding: 8px 12px; 
+  border-radius: 10px; 
+  font-size: 12px; 
+  font-weight: 700; 
   cursor: pointer; 
   text-decoration: none; 
   display: inline-flex; 
   align-items: center; 
   gap: 4px; 
   flex-shrink: 0; 
-  transition: var(--theme-transition), opacity 0.2s ease; 
+  transition: var(--theme-transition); 
 }
-.reserve-btn:hover { opacity: 0.88; }
-.reserve-btn:active { transform: scale(0.95); }
+.reserve-btn:hover { opacity: 0.9; }
 
-.server-time-box { background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 12px; margin-bottom: 15px; transition: var(--theme-transition); }
+.server-time-box { background: var(--bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; margin-bottom: 15px; }
 
-.game-container { background: var(--game-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; position: relative; transition: var(--theme-transition); }
-.stage-banner { background: var(--border); color: var(--text); padding: 6px; font-size: 11px; font-weight: bold; border-radius: 8px; margin-bottom: 10px; letter-spacing: 2px; transition: var(--theme-transition); }
-.seat-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 12px; min-height: 140px; align-content: center; }
+.game-container { 
+  background: var(--game-bg); 
+  border: 1px solid var(--border); 
+  border-radius: 20px; 
+  padding: 18px; 
+  text-align: center; 
+  position: relative; 
+  transition: var(--theme-transition); 
+}
+.stage-banner { 
+  background: var(--border); 
+  color: var(--text); 
+  padding: 8px; 
+  font-size: 11px; 
+  font-weight: 800; 
+  border-radius: 10px; 
+  margin-bottom: 16px; 
+  letter-spacing: 2px; 
+}
+.seat-grid { 
+  display: grid; 
+  grid-template-columns: repeat(8, minmax(0, 1fr)); 
+  gap: 8px; 
+  margin-bottom: 16px; 
+  max-width: 440px; 
+  margin-left: auto; 
+  margin-right: auto; 
+}
 .seat { 
   aspect-ratio: 1; 
   background: var(--seat-avail); 
-  border-radius: 8px; 
+  border-radius: 10px; 
   display: flex; 
   align-items: center; 
   justify-content: center; 
-  font-size: 10px; 
+  font-size: 11px; 
   color: white; 
-  font-weight: bold; 
+  font-weight: 700; 
   cursor: pointer; 
-  transition: background-color 0.3s var(--ease-smooth), filter 0.2s ease, transform 0.15s var(--ease-smooth); 
-  box-shadow: 0 2px 4px rgba(0,0,0,0.06); 
+  user-select: none;
+  transition: background-color 0.2s, transform 0.15s; 
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1); 
 }
-.seat:hover { filter: brightness(1.15); transform: scale(1.05); }
-.seat:active { transform: scale(0.92); }
-.seat.sold { background: var(--seat-sold); cursor: not-allowed; transform: none !important; opacity: 0.6; filter: none; }
+.seat:hover { filter: brightness(1.15); transform: scale(1.08); }
+.seat.sold { background: var(--seat-sold); cursor: not-allowed; transform: none !important; opacity: 0.5; }
 .seat.selected { background: var(--seat-selected); animation: bounceSeat 0.3s var(--ease-smooth); }
 
 @keyframes bounceSeat {
@@ -336,55 +381,39 @@ input:focus, select:focus {
   50% { transform: scale(1.2); }
 }
 
-.best-score-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; transition: var(--theme-transition); }
+.best-score-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
 
 .modal-overlay { 
   position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
-  background: rgba(0,0,0,0.5); 
+  background: rgba(0,0,0,0.6); 
   display: flex; justify-content: center; align-items: center; 
   z-index: 1000; 
-  backdrop-filter: blur(6px); 
+  backdrop-filter: blur(8px); 
   padding: 16px; 
-  animation: fadeIn 0.4s var(--ease-smooth);
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 .modal-card { 
   background: var(--card); 
   width: 100%; max-width: 420px; 
-  padding: 24px; 
-  border-radius: 20px; 
-  box-shadow: 0 20px 30px -5px rgba(0,0,0,0.2); 
+  padding: 26px; 
+  border-radius: 24px; 
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3); 
   text-align: left; 
   border: 1px solid var(--border); 
-  transition: var(--theme-transition);
-  animation: popIn 0.4s var(--ease-smooth);
 }
-@keyframes popIn {
-  from { transform: scale(0.9) translateY(16px); opacity: 0; }
-  to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.modal-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--primary); transition: var(--theme-transition); }
-.modal-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; transition: var(--theme-transition); }
+.modal-card h3 { font-size: 18px; margin-bottom: 12px; color: var(--primary); font-weight: 800; }
+.modal-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
 .modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
-.checkbox-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; transition: var(--theme-transition); }
+.checkbox-label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .modal-close-btn { 
   background: var(--primary); 
   color: #fff; 
   border: none; 
   padding: 10px 18px; 
   border-radius: 12px; 
-  font-weight: 600; 
+  font-weight: 700; 
   cursor: pointer; 
   font-size: 13px; 
-  width: 100%; 
-  transition: var(--theme-transition); 
 }
-.modal-close-btn:hover { background: var(--primary-hover); }
 
 @media(max-width: 768px) {
   .grid { grid-template-columns: 1fr; }
@@ -396,14 +425,14 @@ input:focus, select:focus {
 </style>
 </head>
 
-<body data-theme="light">
+<body data-theme="dark">
 
 <div id="introModal" class="modal-overlay" style="display:none;">
   <div class="modal-card">
-    <h3>🎫 Ticket Pass</h3>
+    <h3>🎫 Ticket Pass 안내</h3>
     <p>
-      • <strong>서버 시간:</strong> 선택한 예매처의 서버 시간을 실시간 동기화하여 보여줍니다.<br>
-      • <strong>티켓팅 연습 게임:</strong> 실제 좌석 예매처럼 잔여 좌석 자동 리필 및 최고 기록 저장을 지원합니다!
+      • <strong>서버 시간:</strong> 실제 서버와 직접 동기화하지 않고, 기기 시각에 예매처별 참고 오프셋을 적용한 가상 시계를 보여줍니다.<br>
+      • <strong>티켓팅 연습 게임:</strong> 잔여 좌석 자동 리필과 최고 기록 저장을 지원합니다.
     </p>
     <div class="modal-footer">
       <label class="checkbox-label">
@@ -506,7 +535,7 @@ input:focus, select:focus {
     </div>
     <div class="game-container">
       <div class="stage-banner">S T A G E (무대 방향)</div>
-      <div style="display: flex; justify-content: space-between; width: 100%; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 8px; padding: 0 2px;">
+      <div style="display: flex; justify-content: space-between; width: 100%; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 12px; padding: 0 2px;">
         <span id="gameScoreText">성공: 0석</span>
         <span id="gameStatusText">좌석을 빠르게 선점하세요!</span>
         <span id="gameTimerText">남은시간: 30초</span>
@@ -514,7 +543,7 @@ input:focus, select:focus {
       
       <div class="seat-grid" id="seatGrid"></div>
 
-      <button class="action-btn" id="gameControlBtn" onclick="toggleSeatGame()" style="padding: 9px; font-size: 13px; background: var(--accent);">예매 연습 시작하기</button>
+      <button class="action-btn" id="gameControlBtn" onclick="toggleSeatGame()" style="padding: 10px; font-size: 13px; background: var(--accent);">예매 연습 시작하기</button>
     </div>
 
     <div class="best-score-box">
@@ -556,7 +585,15 @@ input:focus, select:focus {
 </section>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+
 <script>
+function refreshEmojis() {
+  if (typeof twemoji !== 'undefined') {
+    twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+  }
+}
+
 function loadStorage(key, fallback) {
   try {
     const item = localStorage.getItem(key);
@@ -566,7 +603,6 @@ function loadStorage(key, fallback) {
   }
 }
 
-// 브라우저 데스크톱 알림 권한 및 전송 로직
 function requestNotificationPermission() {
   if (!("Notification" in window)) {
     alert("현재 브라우저는 데스크톱 알림을 지원하지 않습니다.");
@@ -593,6 +629,7 @@ function updateNotiBtnState(permission) {
   } else {
     btn.textContent = "🔔 알림 허용";
   }
+  refreshEmojis();
 }
 
 function sendDesktopNotification(title, bodyUrl) {
@@ -634,7 +671,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('introModal').style.display = 'flex';
   }
   
-  const savedTheme = localStorage.getItem('ticketpass_theme') || 'light';
+  const savedTheme = localStorage.getItem('ticketpass_theme') || 'dark';
   document.body.setAttribute('data-theme', savedTheme);
   document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
 
@@ -647,6 +684,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderUrls();
   initSeatBoard(false);
   loadBestScore();
+  refreshEmojis();
 });
 
 function toggleTheme() {
@@ -660,6 +698,7 @@ function toggleTheme() {
     document.body.setAttribute('data-theme', newTheme);
     localStorage.setItem('ticketpass_theme', newTheme);
     btn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    refreshEmojis();
   }, 150);
 
   setTimeout(() => {
@@ -717,6 +756,7 @@ function updateClock(){
   const ms = String(now.getMilliseconds()).padStart(3, '0');
 
   $("clock").textContent = `${hours}:${minutes}:${seconds}.${ms}`;
+  updateCountdowns();
 }
 setInterval(updateClock, 50);
 updateClock();
@@ -730,6 +770,7 @@ function onTopServerChange() {
 
   $("topServerLabel").textContent = `🌐 ${serverName}`;
   $("checkServerTimeBtn").href = `https://time.navyism.com/?url=${selectedUrl}`;
+  refreshEmojis();
 }
 
 function onServerSelectChange() {
@@ -809,52 +850,21 @@ function getCountdownText(targetDateStr) {
 }
 
 function addEvent() {
-  const date = $("eventDateInput").value;
-  const selectElem = $("serverSelect");
-  let targetUrl = $("eventUrlInput").value.trim();
-  
-  let title = "티켓팅 예약";
-  if (selectElem.selectedIndex > 0 && selectElem.value !== "custom") {
-    title = selectElem.options[selectElem.selectedIndex].text;
-  } else if (targetUrl) {
-    try {
-      const parsed = new URL(targetUrl.startsWith('http') ? targetUrl : 'https://' + targetUrl);
-      title = parsed.hostname;
-    } catch (_) {
-      title = "티켓팅 예약";
-    }
+  const dateVal = $("eventDateInput").value;
+  const selectObj = $("serverSelect");
+  let urlVal = $("eventUrlInput").value.trim();
+  let nameVal = selectObj.options[selectObj.selectedIndex].text;
+
+  if(!dateVal) { alert("공연 티켓팅 일시를 입력하세요."); return; }
+  if(!urlVal || !isValidHttpUrl(urlVal)) { alert("올바른 예매 사이트 URL을 선택 또는 입력하세요."); return; }
+
+  if(selectObj.value === "custom") {
+    nameVal = "직접 지정 예매처";
   }
 
-  if(!date || !targetUrl) {
-    alert("예약 시간 및 티켓팅 사이트를 모두 선택/입력해주세요!");
-    return;
-  }
-
-  if (new Date(date) <= new Date()) {
-    alert("현재 시간보다 이후의 시간만 예약할 수 있습니다!");
-    return;
-  }
-
-  if(!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
-    targetUrl = 'https://' + targetUrl;
-  }
-
-  if(!isValidHttpUrl(targetUrl)) {
-    alert("유효한 웹사이트 주소(URL) 형식이 아닙니다.");
-    return;
-  }
-
-  events.push({ id: Date.now(), title: escapeHtml(title), date, url: targetUrl, triggered: false });
+  const newEvt = { id: Date.now(), title: nameVal, date: dateVal, url: urlVal, notified: false };
+  events.push(newEvt);
   localStorage.setItem('ticketpass_events', JSON.stringify(events));
-  
-  if ("Notification" in window && Notification.permission !== "granted") {
-    requestNotificationPermission();
-  }
-
-  $("eventDateInput").value = "";
-  $("serverSelect").value = "";
-  $("eventUrlInput").value = "";
-  $("eventUrlInput").style.display = "none";
   renderEvents();
 }
 
@@ -864,25 +874,62 @@ function deleteEvent(id) {
   renderEvents();
 }
 
+function updateCountdowns() {
+  events.forEach(evt => {
+    const el = $(`cd-${evt.id}`);
+    if(el) {
+      const cdText = getCountdownText(evt.date);
+      el.textContent = cdText;
+      if (cdText.includes("⏱ 00:")) {
+        el.classList.add("urgent");
+      } else {
+        el.classList.remove("urgent");
+      }
+
+      // 정각 알림 트리거
+      const now = new Date();
+      const target = new Date(evt.date);
+      if (target - now <= 0 && !evt.notified) {
+        evt.notified = true;
+        sendDesktopNotification(evt.title, evt.url);
+        localStorage.setItem('ticketpass_events', JSON.stringify(events));
+      }
+    }
+  });
+}
+
+function renderEvents() {
+  const container = $("eventList");
+  if(events.length === 0) {
+    container.innerHTML = `<div class="empty">등록된 티켓팅 일정이 없습니다.</div>`;
+    return;
+  }
+  container.innerHTML = events.map(evt => `
+    <div class="event-card">
+      <div>
+        <strong style="font-size:14px;">${escapeHtml(evt.title)}</strong>
+        <div style="font-size:11px; color:var(--muted); margin-top:2px;">${escapeHtml(evt.date.replace('T', ' '))}</div>
+        <div class="countdown" id="cd-${evt.id}">${getCountdownText(evt.date)}</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+        <a href="${escapeHtml(evt.url)}" target="_blank" rel="noopener noreferrer" class="reserve-btn">예매 이동 🚀</a>
+        <button class="delete-btn" onclick="deleteEvent(${evt.id})">삭제</button>
+      </div>
+    </div>
+  `).join('');
+  refreshEmojis();
+}
+
 function addUrl() {
-  const title = escapeHtml($("urlTitleInput").value.trim());
-  let url = $("urlLinkInput").value.trim();
-  
-  if(!title || !url) {
-    alert("티켓 이름과 주소를 모두 입력해주세요!");
+  const title = $("urlTitleInput").value.trim();
+  const url = $("urlLinkInput").value.trim();
+
+  if(!title || !url || !isValidHttpUrl(url)) {
+    alert("올바른 이름과 URL을 입력해 주세요.");
     return;
   }
 
-  if(!url.startsWith('http://') && !url.startsWith('https://')) {
-    url = 'https://' + url;
-  }
-
-  if(!isValidHttpUrl(url)) {
-    alert("유효한 웹사이트 주소(URL) 형식이 아닙니다.");
-    return;
-  }
-
-  urls.push({ id: Date.now(), title, url });
+  urls.push({ id: Date.now(), title, url, group: "사용자 추가 티켓" });
   localStorage.setItem('ticketpass_urls', JSON.stringify(urls));
   $("urlTitleInput").value = "";
   $("urlLinkInput").value = "";
@@ -895,274 +942,157 @@ function deleteUrl(id) {
   renderUrls();
 }
 
-let collapsedGroups = loadStorage('ticketpass_collapsed', {});
-
 function toggleGroup(groupName) {
-  collapsedGroups[groupName] = !collapsedGroups[groupName];
-  localStorage.setItem('ticketpass_collapsed', JSON.stringify(collapsedGroups));
-  renderUrls();
-}
-
-function renderEvents() {
-  const list = $("eventList");
-  list.innerHTML = "";
-  if(events.length === 0) {
-    list.innerHTML = '<div class="empty">예약된 일정이 없습니다.</div>';
-    return;
+  const content = $(`group-content-${groupName}`);
+  const arrow = $(`arrow-${groupName}`);
+  if(content) {
+    content.classList.toggle('collapsed');
+    if(arrow) arrow.style.transform = content.classList.contains('collapsed') ? 'rotate(0deg)' : 'rotate(180deg)';
   }
-  events.forEach(event => {
-    const target = new Date(event.date);
-    const diff = target - new Date();
-    const isUrgent = diff > 0 && diff <= 60000;
-
-    list.innerHTML += `
-      <div class="event-card" id="event-card-${event.id}">
-        <div style="overflow:hidden;">
-          <div style="font-weight:600; margin-bottom:2px; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${event.title}</div>
-          <div style="font-size:11px; color:var(--muted);">${event.date.replace('T', ' ')}</div>
-          <div class="countdown ${isUrgent ? 'urgent' : ''}" id="countdown-${event.id}">${getCountdownText(event.date)}</div>
-          <div style="font-size:11px; color:var(--accent); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">사이트: ${event.url}</div>
-        </div>
-        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-          <a class="reserve-btn" href="${event.url}" target="_blank">🌐 즉시 이동</a>
-          <button class="delete-btn" onclick="deleteEvent(${event.id})">삭제</button>
-        </div>
-      </div>
-    `;
-  });
-}
-
-function updateCountdownsOnly() {
-  const now = new Date();
-  events.forEach(ev => {
-    const cdElem = $(`countdown-${ev.id}`);
-    if (cdElem) {
-      const target = new Date(ev.date);
-      const diff = target - now;
-      const isUrgent = diff > 0 && diff <= 60000;
-      cdElem.textContent = getCountdownText(ev.date);
-      if (isUrgent) {
-        cdElem.classList.add('urgent');
-      } else {
-        cdElem.classList.remove('urgent');
-      }
-    }
-  });
 }
 
 function renderUrls() {
-  const list = $("urlList");
-  if (!list) return;
-  list.innerHTML = "";
+  const container = $("urlList");
   if(urls.length === 0) {
-    list.innerHTML = '<div class="empty">등록된 티켓 링크가 없습니다.</div>';
+    container.innerHTML = `<div class="empty">등록된 티켓 링크가 없습니다.</div>`;
     return;
   }
 
-  const normalUrls = urls.filter(u => !u.group);
-  const interparkUrls = urls.filter(u => u.group === "인터파크 티켓");
-  const yes24Urls = urls.filter(u => u.group === "예스24 티켓");
-  const melonUrls = urls.filter(u => u.group === "멜론티켓");
-  const sportUrls = urls.filter(u => u.group === "티켓링크 스포츠");
-
-  let htmlContent = "";
-
-  normalUrls.forEach(u => {
-    htmlContent += `
-      <div class="group-item">
-        <div style="overflow:hidden;">
-          <a class="link-anchor" href="${u.url}" target="_blank">🔗 ${u.title}</a>
-          <span style="font-size:11px; color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.url}</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <a class="reserve-btn" href="${u.url}" target="_blank">🌐 이동</a>
-          <button class="delete-btn" onclick="deleteUrl(${u.id})">삭제</button>
-        </div>
-      </div>
-    `;
+  const groups = {};
+  urls.forEach(u => {
+    const grp = u.group || "기타";
+    if(!groups[grp]) groups[grp] = [];
+    groups[grp].push(u);
   });
 
-  const renderGroupSection = (groupName, groupTitleIcon, groupList) => {
-    if (groupList.length === 0) return "";
-    const isCollapsed = collapsedGroups[groupName] || false;
-    const arrowStyle = isCollapsed ? "transform: rotate(-90deg);" : "transform: rotate(0deg);";
-
-    let groupHtml = `
-      <div class="server-group-container">
-        <div class="server-group-header" onclick="toggleGroup('${groupName}')">
-          <span>${groupTitleIcon} ${groupName} 모음 (${groupList.length})</span>
-          <span class="toggle-arrow" style="${arrowStyle}">▼</span>
-        </div>
-        <div class="server-group-content ${isCollapsed ? 'collapsed' : ''}">
-    `;
-    groupList.forEach(u => {
-      groupHtml += `
-        <div class="group-item" style="margin-bottom:0;">
-          <div style="overflow:hidden;">
-            <a class="link-anchor" href="${u.url}" target="_blank">🔗 ${u.title}</a>
-            <span style="font-size:11px; color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.url}</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <a class="reserve-btn" href="${u.url}" target="_blank">🌐 이동</a>
+  container.innerHTML = Object.keys(groups).map(grp => `
+    <div class="server-group-container">
+      <div class="server-group-header" onclick="toggleGroup('${grp}')">
+        <span>📁 ${escapeHtml(grp)} (${groups[grp].length})</span>
+        <span class="toggle-arrow" id="arrow-${grp}">▼</span>
+      </div>
+      <div class="server-group-content" id="group-content-${grp}">
+        ${groups[grp].map(u => `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card); padding:8px 12px; border-radius:10px; border:1px solid var(--border);">
+            <a href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer" class="link-anchor">🎫 ${escapeHtml(u.title)}</a>
             <button class="delete-btn" onclick="deleteUrl(${u.id})">삭제</button>
           </div>
-        </div>
-      `;
-    });
-    groupHtml += `</div></div>`;
-    return groupHtml;
-  };
-
-  htmlContent += renderGroupSection("인터파크 티켓", "🎫", interparkUrls);
-  htmlContent += renderGroupSection("예스24 티켓", "🎫", yes24Urls);
-  htmlContent += renderGroupSection("멜론티켓", "🍈", melonUrls);
-  htmlContent += renderGroupSection("티켓링크 스포츠", "⚾", sportUrls);
-
-  list.innerHTML = htmlContent;
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  refreshEmojis();
 }
 
-// Seat Game Logic
-let gameInterval = null;
-let gameTimerInterval = null;
-let gameScore = 0;
-let timeLeft = 30;
-let isGameRunning = false;
+/* 티켓팅 연습 게임 로직 */
+let gameState = { running: false, score: 0, timer: 30, interval: null, seats: [] };
 
-function loadBestScore() {
-  const best = loadStorage('ticketpass_best_score', 0);
-  $("bestScoreDisplay").textContent = `${best}석 성공`;
-}
-
-function initSeatBoard(isActive) {
+function initSeatBoard(interactive = true) {
   const grid = $("seatGrid");
   grid.innerHTML = "";
-  for (let i = 1; i <= 24; i++) {
-    const seat = document.createElement('div');
-    seat.className = `seat ${isActive ? '' : 'sold'}`;
-    seat.textContent = i;
-    if (isActive) {
-      if (Math.random() < 0.3) {
-        seat.classList.add('sold');
-      } else {
-        seat.onclick = () => handleSeatClick(seat);
-      }
-    }
-    grid.appendChild(seat);
+  gameState.seats = [];
+
+  for(let i = 0; i < 32; i++) {
+    const isSold = interactive ? Math.random() < 0.6 : false;
+    gameState.seats.push({ id: i, sold: isSold, selected: false });
+
+    const btn = document.createElement("div");
+    btn.className = `seat ${isSold ? 'sold' : ''}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => selectSeat(i, btn);
+    grid.appendChild(btn);
   }
 }
 
-function handleSeatClick(seat) {
-  if (!isGameRunning || seat.classList.contains('sold') || seat.classList.contains('selected')) return;
-  seat.classList.add('selected');
-  gameScore++;
-  $("gameScoreText").textContent = `성공: ${gameScore}석`;
-  
+function selectSeat(index, element) {
+  if(!gameState.running) return;
+  const seat = gameState.seats[index];
+  if(seat.sold || seat.selected) return;
+
+  seat.selected = true;
+  element.classList.add("selected");
+  gameState.score++;
+  $("gameScoreText").textContent = `성공: ${gameState.score}석`;
+
   setTimeout(() => {
-    if (!isGameRunning) return;
-    seat.classList.remove('selected');
-    if (Math.random() < 0.4) {
-      seat.classList.add('sold');
-    }
-  }, 400);
+    seat.sold = true;
+    element.classList.remove("selected");
+    element.classList.add("sold");
+  }, 200);
 }
 
 function toggleSeatGame() {
-  if (isGameRunning) {
-    stopSeatGame();
+  if(gameState.running) {
+    stopSeatGame(false);
   } else {
     startSeatGame();
   }
 }
 
 function startSeatGame() {
-  isGameRunning = true;
-  gameScore = 0;
-  timeLeft = 30;
-  $("gameScoreText").textContent = `성공: 0석`;
-  $("gameStatusText").textContent = `좌석을 빠르게 클릭하세요!`;
-  $("gameControlBtn").textContent = `연습 중지`;
-  $("gameControlBtn").style.background = `var(--danger)`;
+  gameState.running = true;
+  gameState.score = 0;
+  gameState.timer = 30;
+  $("gameTimerText").textContent = "남은시간: 30초";
+  $("gameScoreText").textContent = "성공: 0석";
+  $("gameStatusText").textContent = "좌석을 빠르게 클릭하세요!";
+  $("gameControlBtn").textContent = "연습 중단하기";
+  $("gameControlBtn").style.background = "var(--danger)";
 
   initSeatBoard(true);
 
-  gameInterval = setInterval(() => {
-    const seats = document.querySelectorAll('.seat');
-    seats.forEach(seat => {
-      if (!seat.classList.contains('selected')) {
-        if (Math.random() < 0.25) {
-          if (seat.classList.contains('sold')) {
-            seat.classList.remove('sold');
-            seat.onclick = () => handleSeatClick(seat);
-          } else if (Math.random() < 0.3) {
-            seat.classList.add('sold');
-            seat.onclick = null;
-          }
-        }
-      }
-    });
-  }, 600);
+  gameState.interval = setInterval(() => {
+    gameState.timer--;
+    $("gameTimerText").textContent = `남은시간: ${gameState.timer}초`;
 
-  gameTimerInterval = setInterval(() => {
-    timeLeft--;
-    $("gameTimerText").textContent = `남은시간: ${timeLeft}초`;
-    if (timeLeft <= 0) {
+    // 2초마다 일부 좌석 리필
+    if(gameState.timer % 2 === 0) {
+      refillSeats();
+    }
+
+    if(gameState.timer <= 0) {
       stopSeatGame(true);
     }
   }, 1000);
 }
 
-function stopSeatGame(isFinished = false) {
-  isGameRunning = false;
-  clearInterval(gameInterval);
-  clearInterval(gameTimerInterval);
-  
-  const btn = $("gameControlBtn");
-  btn.textContent = `예매 연습 시작하기`;
-  btn.style.background = `var(--accent)`;
-
-  const seats = document.querySelectorAll('.seat');
-  seats.forEach(seat => {
-    seat.classList.add('sold');
-    seat.onclick = null;
-  });
-
-  if (isFinished) {
-    const best = loadStorage('ticketpass_best_score', 0);
-    if (gameScore > best) {
-      localStorage.setItem('ticketpass_best_score', gameScore);
-      $("bestScoreDisplay").textContent = `${gameScore}석 성공 (NEW!)`;
-      $("gameStatusText").textContent = `🎉 신기록 달성! 총 ${gameScore}석 성공!`;
-    } else {
-      $("gameStatusText").textContent = `⏰ 시간 종료! 총 ${gameScore}석 성공!`;
+function refillSeats() {
+  const gridChildren = $("seatGrid").children;
+  gameState.seats.forEach((seat, idx) => {
+    if(seat.sold && Math.random() < 0.25) {
+      seat.sold = false;
+      seat.selected = false;
+      gridChildren[idx].className = "seat";
     }
-    loadBestScore();
-  } else {
-    $("gameStatusText").textContent = `연습이 중지되었습니다.`;
-    $("gameTimerText").textContent = `남은시간: 30초`;
+  });
+}
+
+function stopSeatGame(completed) {
+  gameState.running = false;
+  clearInterval(gameState.interval);
+
+  $("gameControlBtn").textContent = "예매 연습 시작하기";
+  $("gameControlBtn").style.background = "var(--accent)";
+
+  if(completed) {
+    $("gameStatusText").textContent = "연습 완료! 다시 시작해 보세요.";
+    alert(`🎉 시간 종료! 총 ${gameState.score}석을 예약하셨습니다.`);
+    saveBestScore(gameState.score);
   }
 }
 
-// Event notification/trigger & countdown checker
-setInterval(() => {
-  const now = new Date();
-  events.forEach(ev => {
-    if (!ev.triggered) {
-      const target = new Date(ev.date);
-      const diff = target - now;
-      if (diff <= 0) {
-        ev.triggered = true;
-        localStorage.setItem('ticketpass_events', JSON.stringify(events));
-        
-        // 1) 데스크톱 Push 알림 발송
-        sendDesktopNotification(ev.title, ev.url);
-        
-        // 2) 즉시 예매 페이지 탭 오픈
-        window.open(ev.url, '_blank');
-      }
-    }
-  });
-  updateCountdownsOnly();
-}, 1000);
+function saveBestScore(score) {
+  const currentBest = parseInt(localStorage.getItem('ticketpass_best_score') || '0');
+  if(score > currentBest) {
+    localStorage.setItem('ticketpass_best_score', score);
+    $("bestScoreDisplay").textContent = `${score}석 성공 (신기록!)`;
+  }
+}
+
+function loadBestScore() {
+  const best = localStorage.getItem('ticketpass_best_score') || '0';
+  $("bestScoreDisplay").textContent = `${best}석 성공`;
+}
 </script>
 </body>
 </html>
